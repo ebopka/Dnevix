@@ -1,0 +1,136 @@
+.pin-entry {
+  --key-fill: linear-gradient(150deg, #fffffff2, #ffffff6b);
+  --key-border: #ffffffea;
+  --key-shadow: inset 0 1px 2px #fff, 0 4px 14px #42448512;
+  --key-size: clamp(48px, 8svh, 66px);
+  width: 100%;
+  text-align: center;
+}
+
+:root[data-theme='dark'] .pin-entry {
+  --key-fill: linear-gradient(150deg, #ffffff24, #bfc9ff0b);
+  --key-border: #ffffff26;
+  --key-shadow: inset 0 1px 1px #ffffff1a, 0 4px 12px #05052620;
+}
+
+.pin-indicator {
+  width: max-content;
+  position: relative;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  margin-inline: auto;
+  padding: 12px;
+}
+
+.pin-indicator input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: text;
+  font-size: 16px;
+}
+
+.pin-indicator span {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--muted) 65%, transparent);
+  transition: background 120ms, border-color 120ms, transform 120ms;
+}
+
+.pin-indicator input:focus-visible ~ span {
+  border-color: var(--accent);
+}
+
+.pin-indicator span[data-filled='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: scale(1.08);
+}
+
+.pin-indicator[data-error='true'] input ~ span {
+  border-color: var(--danger);
+}
+
+.pin-message {
+  min-height: 1.4em;
+  color: var(--danger);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  margin-bottom: clamp(6px, 1.25svh, 14px);
+  overflow-wrap: anywhere;
+}
+
+.pin-progress {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pin-keys {
+  display: grid;
+  grid-template-columns: repeat(3, var(--key-size));
+  justify-content: space-between;
+  row-gap: clamp(8px, 1.5svh, 14px);
+  margin-inline: auto;
+  max-width: calc(3 * var(--key-size) + 58px);
+}
+
+.pin-keys button {
+  display: grid;
+  place-items: center;
+  width: var(--key-size);
+  height: var(--key-size);
+  padding: 0;
+  border-radius: 50%;
+  color: var(--text);
+  touch-action: manipulation;
+  user-select: none;
+  transition: transform 120ms, background-color 140ms;
+}
+
+.pin-keys .pin-digit {
+  background: var(--key-fill);
+  border: 1px solid var(--key-border);
+  box-shadow: var(--key-shadow);
+  font-size: clamp(1.375rem, 3.25svh, 1.75rem);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.pin-keys .pin-digit:nth-child(10) {
+  grid-column: 2;
+}
+
+.pin-keys .pin-backspace {
+  border: 0;
+  background: transparent;
+}
+
+.pin-keys button[aria-disabled='true'] {
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .pin-keys button[aria-disabled='false']:hover {
+    background-color: color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+}
+
+.pin-keys button[aria-disabled='false']:active {
+  transform: scale(0.93);
+  background-color: color-mix(in srgb, var(--accent) 26%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pin-indicator span,
+  .pin-keys button {
+    transition: none;
+  }
+}

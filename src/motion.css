@@ -1,0 +1,163 @@
+/* The navigation highlight stays mounted and follows the selected tab. */
+.sidebar nav {
+  position: relative;
+  isolation: isolate;
+  --nav-gap: 7px;
+  gap: var(--nav-gap);
+}
+.sidebar nav::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: calc((100% - 3 * var(--nav-gap)) / 4);
+  border-radius: 17px;
+  background: var(--accent-bg);
+  box-shadow: inset 0 1px 2px #fff2;
+  transform: translateY(calc(var(--nav-index) * (100% + var(--nav-gap))));
+}
+.sidebar nav button[aria-current] { background: transparent; }
+@media (max-width: 740px) {
+  .sidebar nav { --nav-gap: 1px; }
+  .sidebar nav::before {
+    width: calc((100% - 3 * var(--nav-gap)) / 4);
+    height: 100%;
+    border-radius: 21px;
+    transform: translateX(calc(var(--nav-index) * (100% + var(--nav-gap))));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --spring: cubic-bezier(.2,1.4,.4,1);
+    --settle: cubic-bezier(.2,.8,.22,1);
+    --reveal: rise-in .38s var(--settle) backwards;
+  }
+  .glass, .setting, .week-grid button, .segments button, .sidebar nav button, .edit-form :is(input,select,textarea) {
+    transition: color .24s, background-color .24s, border-color .24s, box-shadow .25s,
+      transform .19s var(--settle), filter .18s;
+  }
+
+  /* A highlight at the point of contact, with a short afterglow on release. */
+  :is(.btn, .pin-keys button, .sidebar nav button, .segments button, .week-grid button, .setting, .lesson, .task-open) {
+    position: relative;
+  }
+  :is(.btn, .pin-keys button, .sidebar nav button, .segments button, .week-grid button, .setting, .lesson, .task-open)::after {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(circle 94px at var(--press-x, 50%) var(--press-y, 50%), var(--shine, #668dff40), transparent);
+    opacity: 0;
+    transition: opacity .44s ease-out;
+  }
+  :is(.btn.primary,.btn.destructive,.week-grid button[aria-pressed=true]) { --shine: #ffffff7d; }
+  :is(.btn, .pin-keys button, .sidebar nav button, .segments button, .week-grid button, .setting, .lesson, .task-open):active::after {
+    opacity: 1;
+    transition-duration: .025s;
+  }
+  button:active:not(:disabled) { transition-duration: .07s; }
+  button:is(.btn,.icon-btn,.week-controls button):active { transform: scale(.94); }
+  .auth-switch:not([hidden]), .theme-btn svg { animation: icon-turn .36s var(--settle) backwards; }
+  .auth-switch:not([hidden]) { animation-name: rise-in; }
+  .auth-card.glass { animation: card-in .48s var(--settle) backwards; }
+  .welcome .diary-art { animation: diary-in .64s var(--spring) .04s backwards; }
+  .welcome form, .local-note { animation: var(--reveal); animation-delay: .1s; }
+  .pin-flow h2, .steps .active { animation: var(--reveal); }
+  .pin-keys button { animation: rise-in .28s var(--settle) backwards; }
+  .pin-keys button:nth-child(n+4) { animation-delay: .045s; }
+  .pin-keys button:nth-child(n+7) { animation-delay: .09s; }
+  .pin-keys button:nth-child(n+10) { animation-delay: .135s; }
+  .pin-indicator [data-filled=true] { animation: mark-pop .23s ease-out; }
+  .name-field:focus-within svg { animation: mark-pop .27s ease-out; }
+  .pin-indicator[data-error=true], .name-field:has([aria-invalid=true]), .field-error, .name-error {
+    animation: shake .32s ease;
+  }
+
+  .dashboard .sidebar { animation: var(--reveal); }
+  .sidebar nav::before { transition: transform .38s cubic-bezier(.23,1.12,.33,1); }
+  .sidebar nav button[aria-current] svg, .week-grid [aria-pressed=true] strong,
+  .segments [aria-pressed=true], .progress span { animation: mark-pop .32s ease-out; }
+  .page { animation: none; }
+  .page-header > div:first-child, .page > section, .home-grid > section, .filters, .day-group,
+  .week-header h2, .empty, .entry, .today-tag { animation: var(--reveal); }
+  .home-grid section:first-child, .settings:nth-child(2) { animation-delay: .055s; }
+  .home-grid section:nth-child(2), .settings:nth-child(3) { animation-delay: .105s; }
+  .week-grid button { animation: rise-in .28s var(--settle) backwards; }
+  .week-grid button:nth-child(2) { animation-delay: 18ms; }
+  .week-grid button:nth-child(3) { animation-delay: 36ms; }
+  .week-grid button:nth-child(4) { animation-delay: 54ms; }
+  .week-grid button:nth-child(5) { animation-delay: 72ms; }
+  .week-grid button:nth-child(6) { animation-delay: 90ms; }
+  .week-grid button:nth-child(7) { animation-delay: 108ms; }
+  .progress circle:last-child {
+    transition: stroke-dasharray .52s var(--settle), opacity .28s;
+    animation: progress-in .65s var(--settle) backwards;
+  }
+  .task-tick span { position: relative; transition: background-color .15s, border-color .18s; }
+  .done .task-tick span { animation: mark-pop .32s ease; }
+  .done .task-tick span::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    animation: ripple .48s ease-out forwards;
+  }
+  .done .task-tick svg path, .toast svg path {
+    stroke-dasharray: 26;
+    animation: draw-tick .32s ease-out backwards;
+  }
+  .completed, .info-line .priority, .now { animation: rise-in .28s var(--settle) backwards; }
+  .switch::before { transition: transform .32s var(--spring); }
+  .switch:active::before { scale: 1.1 .94; }
+  .toast { animation: toast-in .38s var(--spring) backwards, toast-out .18s ease-in 1.72s forwards; }
+  .toast.error { animation-delay: 0s, 5.32s; }
+  dialog[open] { animation: card-in .31s var(--settle); }
+  dialog[open]::backdrop { animation: veil .23s ease; }
+  .edit-form > label, .edit-form > .two-fields, .edit-form > .actions { animation: rise-in .29s var(--settle) .045s backwards; }
+  .edit-form > .actions { animation-delay: .09s; }
+
+  @media (hover: hover) {
+    .trailing, .text-btn svg, .setting > svg:last-child, .btn svg { transition: transform .23s var(--spring); }
+    .entry:hover .trailing, .setting:hover > svg:last-child, .text-btn:hover svg, .welcome .btn:hover svg { transform: translateX(3px); }
+    .quick .btn:hover svg, .header-tools .btn:hover svg { transform: rotate(90deg); }
+    .week-grid button:hover, .task-tick:hover span { transform: translateY(-2px); }
+    .btn:active, .week-grid button:active { transform: scale(.965); }
+  }
+}
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(19px) scale(.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes rise-in {
+  from { opacity: 0; translate: 0 10px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes icon-turn {
+  from { opacity: .1; transform: rotate(-75deg) scale(.65); }
+}
+@keyframes diary-in {
+  from { opacity: 0; transform: translateY(9px) rotate(-13deg) scale(.8); }
+}
+@keyframes mark-pop {
+  0% { scale: .82; }
+  55% { scale: 1.12; }
+  100% { scale: 1; }
+}
+@keyframes shake {
+  0%, 100% { translate: 0; }
+  22%, 62% { translate: -5px; }
+  42%, 82% { translate: 5px; }
+}
+@keyframes ripple {
+  from { opacity: .55; transform: scale(.82); }
+  to { opacity: 0; transform: scale(1.72); }
+}
+@keyframes draw-tick { from { stroke-dashoffset: 26; } }
+@keyframes progress-in { from { stroke-dasharray: 0 100; } }
+@keyframes toast-in { from { opacity: 0; transform: translateY(14px) scale(.91); } }
+@keyframes toast-out { to { opacity: 0; transform: translateY(5px) scale(.97); } }
+@keyframes veil { from { opacity: 0; } }

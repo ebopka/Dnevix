@@ -1,0 +1,57 @@
+body:has(dialog[open]) { overflow: hidden; }
+dialog {
+  color: var(--text);
+  padding: 0;
+  width: min(calc(100vw - 28px), 476px);
+  max-width: none;
+  max-height: calc(100dvh - 36px);
+  border: 1px solid var(--edge);
+  border-radius: 30px;
+  background: var(--modal);
+  box-shadow: 0 24px 90px #0912433b;
+  overscroll-behavior: contain;
+}
+dialog[open] { animation: appear .23s ease-out; }
+dialog::backdrop { background: #101b463d; backdrop-filter: blur(9px); }
+.dialog-body { padding: 24px 28px 28px; }
+.dialog-header, .actions { display: flex; gap: 10px; align-items: center; }
+.dialog-header { margin-bottom: 18px; justify-content: space-between; }
+.close { background: var(--line); min-height: 36px; width: 36px; height: 36px; }
+.actions { justify-content: flex-end; padding-top: 8px; }
+.actions .delete { margin-right: auto; background: var(--danger-bg); color: var(--danger); }
+.confirm-text { font-size: 16px; line-height: 1.55; margin: 0 0 20px; color: var(--muted); }
+.edit-form { display: grid; gap: 16px; }
+.edit-form label { display: grid; gap: 7px; font-size: 14px; min-width: 0; font-weight: 550; }
+.edit-form :is(input:not([type=checkbox]), textarea, select), .subject-select, .setting-select {
+  display: block;
+  border: 1px solid var(--field-border);
+  font-weight: 430;
+  font-size: 16px;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  background: var(--input);
+}
+.edit-form :is(input, textarea, select):focus-visible { outline-width: 2px; outline-offset: 0; }
+.edit-form textarea { resize: vertical; min-height: 76px; line-height: 1.45; }
+input::-webkit-date-and-time-value { text-align: left; }
+.edit-form .check-field { display: flex; align-items: center; gap: 10px; min-height: 40px; cursor: pointer; font-size: 16px; }
+.check-field input { accent-color: var(--accent); width: 21px; height: 21px; margin: 0; }
+.field-error { color: var(--danger); font-size: 14px; }
+.two-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.room-fields { grid-template-columns: 1fr 2fr; }
+.dialog-body .pin-flow h2 { font-size: 21px; }
+option { color: var(--text); background-color: var(--modal); }
+@media (max-width: 500px) {
+  .dialog-body { padding: 18px; }
+  .actions .btn { padding-inline: 14px; }
+  .two-fields { gap: 8px; }
+  .edit-form :is(input:not([type=checkbox]), textarea, select) { padding-inline: 9px; }
+}
+@media (max-width: 385px) {
+  .two-fields:not(.room-fields) { grid-template-columns: 1fr; gap: 14px; }
+  .actions { gap: 6px; }
+  .actions .btn { padding-inline: 10px; font-size: 14px; }
+}
