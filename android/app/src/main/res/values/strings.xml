@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Dnevix</string>
+    <string name="title_activity_main">Dnevix</string>
+    <string name="package_name">com.ebopka.dnevix</string>
+    <string name="custom_url_scheme">com.ebopka.dnevix</string>
+</resources>
