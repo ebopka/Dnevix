@@ -1,9 +1,10 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { Moon, Sun, X } from 'lucide-react'
 import type { Theme } from './diary'
+import logo from './assets/dnevix.svg'
 
 export function Brand() {
-  return <div className="brand"><img src="/dnevix.svg" alt="" />Dnevix</div>
+  return <div className="brand"><img src={logo} alt="" />Dnevix</div>
 }
 
 export function ThemeButton({ theme, toggle }: { theme: Theme; toggle: () => void }) {

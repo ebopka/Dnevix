@@ -6,6 +6,7 @@ import { emptySchedule } from './calendar'
 import type { Profile, Snapshot } from './diary'
 import { Brand, ThemeButton } from './ui'
 import './auth.css'
+import diaryArt from './assets/diary.webp'
 
 type Step = 'login' | 'current' | 'create' | 'confirm'
 const titles = {
@@ -94,7 +95,7 @@ export function Auth({ data, toggle, unlock, register, launch }: {
     </header>
     {!launch && <main className="auth-main">
       {welcome ? <section key="name" className="auth-card glass welcome">
-        <img className="diary-art" src="/diary.webp" width="512" height="512" alt="" />
+        <img className="diary-art" src={diaryArt} width="512" height="512" alt="" />
         <h1>Добро пожаловать!</h1>
         <p>Как к вам обращаться?</p>
         <form onSubmit={e => {

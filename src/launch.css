@@ -99,7 +99,7 @@ body:has(.launch) { overflow: hidden; }
   content: '';
   position: absolute;
   inset: 0;
-  background: url('/glass.webp') center / cover;
+  background: url('./assets/glass.webp') center / cover;
   mix-blend-mode: soft-light;
   opacity: .36;
 }

@@ -54,7 +54,7 @@ body { min-width: 300px; }
   z-index: -1;
   inset: 0;
   pointer-events: none;
-  background: var(--wall) url('/glass.webp') center / cover no-repeat;
+  background: var(--wall) url('./assets/glass.webp') center / cover no-repeat;
   transition: filter .4s ease;
 }
 [data-theme=dark] #root::before { filter: brightness(.31) saturate(1.65) hue-rotate(6deg); }
